@@ -23,3 +23,18 @@ CREATE TABLE IF NOT EXISTS notices (
     INDEX idx_created_at (created_at DESC),
     INDEX idx_is_fixed (is_fixed)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='공지사항';
+
+
+-- 샘플 데이터 삽입
+-- +------------+--------------+------+-----+-------------------+-----------------------------------------------+
+-- | Field      | Type         | Null | Key | Default           | Extra                                         |
+-- +------------+--------------+------+-----+-------------------+-----------------------------------------------+
+-- | id         | bigint       | NO   | PRI | NULL              | auto_increment                                |
+-- | title      | varchar(200) | NO   |     | NULL              |                                               |
+-- | content    | text         | NO   |     | NULL              |                                               |
+-- | author     | varchar(50)  | NO   |     | NULL              |                                               |
+-- | view_count | int          | YES  |     | 0                 |                                               |
+-- | is_fixed   | tinyint(1)   | YES  | MUL | 0                 |                                               |
+-- | created_at | datetime     | NO   | MUL | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
+-- | updated_at | datetime     | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
+-- +------------+--------------+------+-----+-------------------+-----------------------------------------------+

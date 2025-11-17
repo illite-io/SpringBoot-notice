@@ -23,6 +23,7 @@ public class NoticeController {
     /**
      * 공지사항 생성
      * POST /api/notices
+     * curl -X POST http://localhost:8080/api/notices -H "Content-Type: application/json" -d '{"title":"Test Notice2","content":"Test content2","author":"Admin2","isFixed":false}' 
      */
     @PostMapping
     public ResponseEntity<NoticeResponse> createNotice(
@@ -34,6 +35,7 @@ public class NoticeController {
     /**
      * 공지사항 상세 조회
      * GET /api/notices/{id}
+     * curl -X GET http://localhost:8080/api/notices/2
      */
     @GetMapping("/{id}")
     public ResponseEntity<NoticeResponse> getNotice(@PathVariable Long id) {
@@ -66,6 +68,7 @@ public class NoticeController {
     /**
      * 공지사항 수정
      * PUT /api/notices/{id}
+     * curl -X PUT http://localhost:8080/api/notices/2 -H "Content-Type: application/json" -d "{\"title\":\"Updated Title\",\"content\":\"Updated Content\",\"isFixed\":true}"
      */
     @PutMapping("/{id}")
     public ResponseEntity<NoticeResponse> updateNotice(
@@ -78,6 +81,7 @@ public class NoticeController {
     /**
      * 공지사항 삭제
      * DELETE /api/notices/{id}
+     * curl -X DELETE http://localhost:8080/api/notices/2
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteNotice(@PathVariable Long id) {
