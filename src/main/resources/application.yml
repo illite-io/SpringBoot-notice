@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: notice-api
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/notice_db?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: 1234
+    
+  # SQL 로그 출력
+  sql:
+    init:
+      mode: never
+
+# MyBatis 설정
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.example.notice.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    default-fetch-size: 100
+    default-statement-timeout: 30
+
+# 서버 포트
+server:
+  port: 8080
+
+# 로깅 설정
+logging:
+  level:
+    com.example.notice.mapper: debug
+    org.springframework.web: info
